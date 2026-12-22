@@ -1,0 +1,45 @@
+.env
+node_modules/
+blockchain/artifacts/
+blockchain/cache/
+blockchain/coverage/
+blockchain/coverage.json
+blockchain/typechain-types/
+data/raw/
+__pycache__/
+.ipynb_checkpoints/
+*.pt
+build/
+reports/
+shots/
+*.db
+tools/jre/
+tools/*.jar
+tools/node_modules/
+frontend/src/contracts.json
+storage/
+oracle/oracle.log
+experiments/results/central.db
+build/logs/
+
+# не для репозиторію: архіви здачі, тексти завдань, допоміжні інструменти
+Здача/
+docs/tasks/
+tools/
+# великі дані (відтворюються ml/prepare.py)
+data/processed/
+# локальні ланцюги і ключі демо-вузлів ПЗ 1
+pz1/data/
+pz1/data_demo/
+pz1/data_test_out.txt
+*.pem
+# збірка ПЗ 2
+pz2/artifacts/
+pz2/cache/
+pz2/coverage/
+pz2/coverage.json
+pz2/frontend/src/contracts.json
+# мала модель CNN потрібна API (/models) і експериментам
+!models/*.pt
+# чужі звіти-зразки
+Примеры/
