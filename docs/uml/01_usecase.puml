@@ -1,0 +1,45 @@
+@startuml
+!include _style.iuml
+left to right direction
+actor "Пацієнт" as P
+actor "Лікар" as D
+actor "Черговий лікар" as DD
+actor "Адміністратор\nклініки" as A
+actor "ML-оракул" as O <<система>>
+actor "Будь-хто\n(сервіс-таймер)" as K
+rectangle "Система дистанційного моніторингу пацієнтів" {
+  usecase "Надати / відкликати\nзгоду лікарю" as UC1
+  usecase "Переглянути свої\nтривоги та журнал" as UC2
+  usecase "Підтвердити тривогу" as UC3
+  usecase "Закрити тривогу\n(підтверджено / хибна)" as UC4
+  usecase "Відкрити запис ЕКГ" as UC5
+  usecase "Переглянути рішення моделі\nта аудит" as UC6
+  usecase "Зареєструвати пристрій,\nпризначити лікаря" as UC7
+  usecase "Керувати черговими\nлікарями" as UC8
+  usecase "Зареєструвати версію моделі" as UC9
+  usecase "Замінити оракул,\nаварійна зупинка" as UC10
+  usecase "Зберегти запис ЕКГ\n(хеш у ланцюг)" as UC11
+  usecase "Створити тривогу\nза рішенням моделі" as UC12
+  usecase "Ескалювати прострочену\nтривогу" as UC13
+  usecase "Перевірити цілісність\nфайлу" as UC14
+}
+P --> UC1
+P --> UC2
+P --> UC14
+D --> UC3
+D --> UC4
+D --> UC5
+D --> UC6
+DD --> UC3
+DD --> UC4
+DD --> UC5
+A --> UC7
+A --> UC8
+A --> UC9
+A --> UC10
+O --> UC11
+O --> UC12
+K --> UC13
+UC12 ..> UC11 : <<include>>
+UC5 ..> UC14 : <<include>>
+@enduml

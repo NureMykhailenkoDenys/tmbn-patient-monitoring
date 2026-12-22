@@ -1,0 +1,104 @@
+@startuml
+!include _style.iuml
+skinparam classAttributeIconSize 0
+hide circle
+class AccessControl <<OpenZeppelin>>
+class Pausable <<OpenZeppelin>>
+interface IDeviceRegistry {
+  +deviceInfo(deviceId): (patient, active)
+  +doctorOf(patient): address
+  +pickDutyDoctor(seed, skip): address
+}
+interface ICareLog {
+  +recordPatient(dataHash): address
+  +grantEmergencyAccess(patient, doctor, until)
+  +logReaction(alertId, by, action)
+}
+class DeviceRegistry {
+  +DOCTOR_ROLE, DUTY_ROLE
+  -_devices: mapping(bytes32 => Device)
+  -_doctorOf: mapping(address => address)
+  -_duty: address[]
+  --
+  +registerDevice(deviceId, patient) <<admin>>
+  +deactivateDevice(deviceId) <<admin>>
+  +assignDoctor(patient, doctor) <<admin>>
+  +addDutyDoctor(doctor) <<admin>>
+  +removeDutyDoctor(doctor) <<admin>>
+  +pause() / unpause() <<admin>>
+  +getDevice(deviceId): Device
+  +dutyCount(): uint256
+  --
+  <<event>> DeviceRegistered, DeviceDeactivated,
+  DoctorAssigned, DutyDoctorAdded, DutyDoctorRemoved
+}
+class CareLog {
+  +ORACLE_ROLE, ALERT_MANAGER_ROLE
+  -_consent: mapping(patient => mapping(doctor => bool))
+  -_emergencyUntil: mapping(patient => mapping(doctor => uint64))
+  -_records: mapping(bytes32 => Record)
+  -_reactions: mapping(uint256 => Reaction[])
+  --
+  +grantConsent(doctor) <<пацієнт>>
+  +revokeConsent(doctor) <<пацієнт>>
+  +storeRecord(dataHash, patient) <<oracle>>
+  +accessRecord(dataHash) <<лікар>>
+  +verifyRecord(dataHash): (exists, patient, storedAt)
+  +reactionsOf(alertId): Reaction[]
+  +hasAccess(patient, doctor): bool
+  --
+  <<event>> ConsentGranted, ConsentRevoked, RecordStored,
+  AccessLogged, EmergencyAccessGranted, ReactionLogged
+}
+class AlertManager {
+  +ORACLE_ROLE
+  +MAX_ESCALATIONS = 3
+  +ackTimeout, escalationTimeout: uint64
+  -_alerts: mapping(uint256 => Alert)
+  +alertByInput: mapping(bytes32 => uint256)
+  -_models: mapping(bytes32 => Model)
+  --
+  +registerModel(version, name) <<admin>>
+  +deactivateModel(version) <<admin>>
+  +raiseAlert(deviceId, score, label, modelVersion, inputHash) <<oracle>>
+  +acknowledge(id) <<відповідальний>>
+  +escalate(id) <<будь-хто після дедлайну>>
+  +resolve(id, confirmed, noteHash) <<відповідальний>>
+  +replaceOracle(old, new) <<admin>>
+  +setTimeouts(ack, esc) <<admin>>
+  +pause() / unpause() <<admin>>
+  +getAlert(id): Alert
+  +getAlerts(offset, limit): Alert[]
+  --
+  <<event>> AlertRaised, AlertAcknowledged, AlertEscalated,
+  AlertClosed, ModelRegistered, OracleReplaced, TimeoutsChanged
+}
+class Alert <<struct>> {
+  deviceId, modelVersion, inputHash, noteHash: bytes32
+  patient, responder: address
+  raisedAt: uint40, deadline: uint64
+  score: uint16
+  label, escalations: uint8
+  state: State
+}
+enum State {
+  None
+  Raised
+  Acknowledged
+  Escalated
+  Resolved
+  FalseAlarm
+}
+AccessControl <|-- DeviceRegistry
+AccessControl <|-- CareLog
+AccessControl <|-- AlertManager
+Pausable <|-- DeviceRegistry
+Pausable <|-- CareLog
+Pausable <|-- AlertManager
+IDeviceRegistry <|.. DeviceRegistry
+ICareLog <|.. CareLog
+AlertManager --> IDeviceRegistry : registry
+AlertManager --> ICareLog : careLog
+AlertManager *-- Alert
+Alert --> State
+@enduml

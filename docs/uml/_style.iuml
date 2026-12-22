@@ -1,0 +1,7 @@
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 15
+skinparam dpi 150
+skinparam roundcorner 6
+skinparam ArrowColor black

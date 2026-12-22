@@ -1,0 +1,32 @@
+@startuml
+!include _style.iuml
+node "Комп'ютер лікаря / пацієнта" as PC {
+  node "Браузер" {
+    artifact "frontend (React)"
+    artifact "MetaMask"
+  }
+}
+node "Сервер клініки (Windows/Linux)" as SRV {
+  node "Python 3.12" {
+    artifact "api (FastAPI, uvicorn :8000)"
+    artifact "oracle (web3.py)"
+    artifact "model.json / cnn.pt"
+  }
+  database "storage.db + ecg/*.json"
+  database "oracle.db"
+}
+node "Носимий пристрій" as DEV {
+  artifact "ЕКГ-патч / симулятор"
+}
+cloud "Ethereum Sepolia" as ETH {
+  node "RPC-вузол\n(publicnode)" {
+    artifact "DeviceRegistry"
+    artifact "CareLog"
+    artifact "AlertManager"
+  }
+}
+DEV --> SRV : HTTPS, JSON
+PC --> SRV : HTTPS (REST)
+PC --> ETH : JSON-RPC через MetaMask
+SRV --> ETH : JSON-RPC (ключ оракула в .env)
+@enduml

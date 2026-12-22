@@ -1,0 +1,27 @@
+@startuml
+!include _style.iuml
+autonumber
+actor "Лікар" as D
+participant "Таймер\n(сервіс оракула)" as K
+participant "AlertManager" as AM
+participant "DeviceRegistry" as R
+participant "CareLog" as C
+actor "Черговий" as DD
+note over D : лікар не реагує\nдо дедлайну
+K -> AM : escalate(id)
+AM -> AM : перевірка: стан Raised,\nчас > deadline
+AM -> R : pickDutyDoctor(seed, лікар)
+R --> AM : черговий
+AM -> C : grantEmergencyAccess(patient, черговий, until)
+AM -> C : logReaction(id, черговий, 3)
+AM --> DD : подія AlertEscalated
+DD -> AM : acknowledge(id)
+AM -> C : logReaction(id, черговий, 2)
+DD -> C : accessRecord(inputHash)
+C --> DD : подія AccessLogged (emergency = true)
+DD -> AM : resolve(id, true, noteHash)
+AM -> C : logReaction(id, черговий, 4)
+AM --> DD : подія AlertClosed(Resolved)
+D -> AM : acknowledge(id)
+AM --> D : помилка NotResponder
+@enduml

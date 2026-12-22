@@ -1,0 +1,32 @@
+@startuml
+!include _style.iuml
+autonumber
+participant "Шлюз /\nсимулятор" as GW
+participant "API" as API
+database "Сховище" as ST
+participant "Оракул" as OR
+participant "Модель" as ML
+participant "CareLog" as C
+participant "AlertManager" as AM
+participant "DeviceRegistry" as R
+GW -> API : POST /ingest (deviceId, вікно ЕКГ 10 с)
+API -> ST : зберегти файл
+API -> API : h = SHA-256(файл)
+API -> OR : задача (deviceId, h)
+OR -> OR : h вже оброблено? (журнал)
+OR -> ML : ознаки скорочень
+ML --> OR : ймовірність p, клас
+alt p >= поріг
+  OR -> C : storeRecord(h, patient)
+  C --> OR : подія RecordStored
+  OR -> AM : raiseAlert(deviceId, score, label, modelVersion, h)
+  AM -> R : deviceInfo(deviceId)
+  AM -> C : recordPatient(h)
+  AM -> R : doctorOf(patient)
+  AM -> C : logReaction(id, лікар, 1)
+  AM --> OR : подія AlertRaised(id, deadline)
+  OR -> OR : записати h як оброблений
+else p < поріг
+  OR -> OR : лише запис у журнал оракула
+end
+@enduml

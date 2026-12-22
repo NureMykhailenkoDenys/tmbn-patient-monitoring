@@ -1,0 +1,36 @@
+@startuml
+!include _style.iuml
+package "Клієнт" {
+  [Вебінтерфейс\n(React + ethers.js)] as UI
+  [MetaMask] as MM
+}
+package "Сервер клініки" {
+  [Шлюз пристроїв /\nсимулятор ЕКГ] as GW
+  [Серверний API\n(FastAPI)] as API
+  [Сервіс-оракул\n(Python, web3.py)] as OR
+  [ML-модель\n(XGBoost / 1D-CNN)] as ML
+  [Журнал оракула\n(SQLite)] as OLOG
+}
+package "Позаланцюгове сховище" {
+  database "Сховище записів ЕКГ\n(SQLite + файли)" as ST
+}
+package "Ethereum (Sepolia)" {
+  [DeviceRegistry] as R
+  [CareLog] as C
+  [AlertManager] as AM
+}
+GW --> API : вікна ЕКГ (HTTP)
+API --> ST : збереження файлу
+API --> OR : задача на аналіз
+OR --> ML : ознаки -> ймовірність
+OR --> OLOG : оброблені хеші
+OR --> C : storeRecord()
+OR --> AM : raiseAlert()
+AM --> R : deviceInfo(), doctorOf()
+AM --> C : logReaction()
+UI --> MM : підпис транзакцій
+MM --> AM : acknowledge(), resolve()
+MM --> C : grantConsent()
+UI --> API : файли, пояснення моделі
+UI ..> AM : читання подій і стану
+@enduml
