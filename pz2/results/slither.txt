@@ -1,0 +1,33 @@
+INFO:Detectors:
+Detector: arbitrary-send-eth
+Crowdfunding._send(address,uint256) (contracts/Crowdfunding.sol#184-187) sends eth to arbitrary user
+	Dangerous calls:
+	- (ok,None) = address(to).call{value: amount}() (contracts/Crowdfunding.sol#185)
+INFO:Detectors:
+Detector: incorrect-equality
+CreatorRegistry.isCreator(address) (contracts/CreatorRegistry.sol#62-64) uses a dangerous strict equality:
+	- _creators[account].status == Status.Approved (contracts/CreatorRegistry.sol#63)
+INFO:Detectors:
+Detector: timestamp
+CreatorRegistry.applyAsCreator(string) (contracts/CreatorRegistry.sol#39-45) uses timestamp for comparisons
+	Dangerous comparisons:
+	- _creators[msg.sender].status != Status.None (contracts/CreatorRegistry.sol#41)
+CreatorRegistry.isCreator(address) (contracts/CreatorRegistry.sol#62-64) uses timestamp for comparisons
+	Dangerous comparisons:
+	- _creators[account].status == Status.Approved (contracts/CreatorRegistry.sol#63)
+Crowdfunding.getCampaigns(uint256,uint256) (contracts/Crowdfunding.sol#163-169) uses timestamp for comparisons
+	Dangerous comparisons:
+	- offset >= n (contracts/Crowdfunding.sol#165)
+	- i < end (contracts/Crowdfunding.sol#168)
+	- offset + limit > n (contracts/Crowdfunding.sol#166)
+Crowdfunding._get(uint256) (contracts/Crowdfunding.sol#173-176) uses timestamp for comparisons
+	Dangerous comparisons:
+	- id >= _campaigns.length (contracts/Crowdfunding.sol#174)
+Crowdfunding._state(Crowdfunding.Campaign) (contracts/Crowdfunding.sol#178-182) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp <= c.deadline (contracts/Crowdfunding.sol#180)
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in Crowdfunding._send(address,uint256) (contracts/Crowdfunding.sol#184-187):
+	- (ok,None) = address(to).call{value: amount}() (contracts/Crowdfunding.sol#185)
+INFO:Slither:. analyzed (24 contracts with 102 detectors), 8 result(s) found

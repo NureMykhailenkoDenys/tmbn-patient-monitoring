@@ -1,0 +1,4 @@
+applyAsCreator (автор)       газ  350192  https://sepolia.etherscan.io/tx/0xd59335896990f53f13f6011b609e6dfec494189b52aeb46725dd4d70494c684b
+approve (адміністратор)      газ   32213  https://sepolia.etherscan.io/tx/0xc5dd619166ae0a63483dac2af5186da2639db051987cb2bb9100c8f864184f68
+create (автор)               газ  361871  https://sepolia.etherscan.io/tx/0x94a5ade7421c1b384637591b3bc132413df1f532d6d913871dbe9929333d52de
+contribute 0.004 ETH (вкладник) газ  155213  https://sepolia.etherscan.io/tx/0x88ee2139ae198cd6c261654ed2c96493e780817d7206b7d628a6288c064943ff

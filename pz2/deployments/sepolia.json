@@ -1,0 +1,9 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "admin": "0x1756432994cC922d397cB6ad3956ca0544Cf9312",
+  "CreatorRegistry": "0x8d188e76424AA4A697cc71795d5e899D48261b93",
+  "RewardToken": "0x2BC34d18bAbC51D3667CCd21201D1dA452E669d2",
+  "Crowdfunding": "0x5268deB97cBA87F0d0C0F59634A9b8d49918C7BA",
+  "fromBlock": 12367757
+}
