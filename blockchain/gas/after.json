@@ -1,0 +1,140 @@
+{
+  "deploy:DeviceRegistry": {
+    "min": 929143,
+    "max": 929143,
+    "avg": 929143,
+    "n": 1
+  },
+  "deploy:CareLog": {
+    "min": 971628,
+    "max": 971628,
+    "avg": 971628,
+    "n": 1
+  },
+  "deploy:AlertManager": {
+    "min": 2238672,
+    "max": 2238672,
+    "avg": 2238672,
+    "n": 1
+  },
+  "grantRole": {
+    "min": 51480,
+    "max": 51480,
+    "avg": 51480,
+    "n": 1
+  },
+  "addDutyDoctor": {
+    "min": 101868,
+    "max": 118968,
+    "avg": 110418,
+    "n": 2
+  },
+  "registerDevice": {
+    "min": 51138,
+    "max": 51138,
+    "avg": 51138,
+    "n": 1
+  },
+  "assignDoctor": {
+    "min": 52943,
+    "max": 52943,
+    "avg": 52943,
+    "n": 1
+  },
+  "registerModel": {
+    "min": 116527,
+    "max": 116527,
+    "avg": 116527,
+    "n": 1
+  },
+  "grantConsent": {
+    "min": 48040,
+    "max": 48040,
+    "avg": 48040,
+    "n": 1
+  },
+  "storeRecord": {
+    "min": 51009,
+    "max": 51009,
+    "avg": 51009,
+    "n": 5
+  },
+  "raiseAlert": {
+    "min": 188079,
+    "max": 205179,
+    "avg": 191499,
+    "n": 5
+  },
+  "accessRecord": {
+    "min": 30839,
+    "max": 30839,
+    "avg": 30839,
+    "n": 5
+  },
+  "acknowledge": {
+    "min": 68228,
+    "max": 85288,
+    "avg": 78464,
+    "n": 5
+  },
+  "resolve": {
+    "min": 91283,
+    "max": 91655,
+    "avg": 91435,
+    "n": 5
+  },
+  "escalate": {
+    "min": 106658,
+    "max": 123758,
+    "avg": 115208,
+    "n": 2
+  },
+  "revokeConsent": {
+    "min": 23990,
+    "max": 23990,
+    "avg": 23990,
+    "n": 1
+  },
+  "setTimeouts": {
+    "min": 30864,
+    "max": 30864,
+    "avg": 30864,
+    "n": 1
+  },
+  "deactivateModel": {
+    "min": 30717,
+    "max": 30717,
+    "avg": 30717,
+    "n": 1
+  },
+  "removeDutyDoctor": {
+    "min": 39468,
+    "max": 39468,
+    "avg": 39468,
+    "n": 1
+  },
+  "deactivateDevice": {
+    "min": 30731,
+    "max": 30731,
+    "avg": 30731,
+    "n": 1
+  },
+  "replaceOracle": {
+    "min": 53934,
+    "max": 53934,
+    "avg": 53934,
+    "n": 1
+  },
+  "pause": {
+    "min": 29989,
+    "max": 29989,
+    "avg": 29989,
+    "n": 1
+  },
+  "unpause": {
+    "min": 29903,
+    "max": 29903,
+    "avg": 29903,
+    "n": 1
+  }
+}
