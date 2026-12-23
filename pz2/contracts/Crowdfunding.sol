@@ -182,6 +182,8 @@ contract Crowdfunding is AccessControl, Pausable, ReentrancyGuard {
     }
 
     function _send(address to, uint256 amount) private {
+        // адресат – автор, вкладник або адміністратор (див. withdraw, refund, withdrawFees)
+        // slither-disable-next-line arbitrary-send-eth
         (bool ok, ) = payable(to).call{value: amount}("");
         if (!ok) revert TransferFailed();
     }

@@ -43,4 +43,5 @@ jobs:
       - uses: crytic/slither-action@v0.4.0
         with:
           target: pz2
+          slither-config: pz2/slither.config.json
           fail-on: high
