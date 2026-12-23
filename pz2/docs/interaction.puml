@@ -1,0 +1,16 @@
+@startuml
+!include ../../docs/uml/_style.iuml
+actor "Автор" as A
+actor "Вкладник" as B
+actor "Адміністратор /\nверифікатор" as V
+component "CreatorRegistry\n(AccessControl)" as R
+component "Crowdfunding\n(AccessControl, Pausable,\nReentrancyGuard)" as C
+component "RewardToken\n(ERC-20, AccessControl)" as T
+A --> R : applyAsCreator()
+V --> R : approve() / ban()
+A --> C : create(), withdraw()
+B --> C : contribute(), refund(), claimReward()
+V --> C : pause(), withdrawFees()
+C --> R : isCreator()\n[ICreatorRegistry]
+C --> T : mint()\n[IRewardToken, MINTER_ROLE]
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+!include ../../docs/uml/_style.iuml
+hide empty description
+[*] --> Active : create()\n[схвалений автор, ціль > 0,\n1 год ≤ тривалість ≤ 90 днів]
+Active --> Active : contribute()\n[до дедлайну, сума > 0]
+Active --> Successful : дедлайн минув\n[raised ≥ goal]
+Active --> Failed : дедлайн минув\n[raised < goal]
+Successful --> Withdrawn : withdraw()\n[автор]
+Successful --> Successful : claimReward()
+Withdrawn --> Withdrawn : claimReward()
+Failed --> Failed : refund()\n[вкладник, внесок > 0]
+Withdrawn --> [*]
+Failed --> [*]
+@enduml
