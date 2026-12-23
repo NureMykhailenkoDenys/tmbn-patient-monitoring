@@ -1,0 +1,91 @@
+@startuml
+!include ../../docs/uml/_style.iuml
+skinparam classAttributeIconSize 0
+hide circle
+left to right direction
+set separator none
+package crypto.py {
+  class Wallet {
+    +key: EC private key (secp256k1)
+    +public_hex: str
+    +address: str
+    +sign(data): str
+    +to_pem() / from_pem()
+  }
+  class "функції" as CF {
+    sha256(data), canonical(obj)
+    address_of(pub), verify(pub, sig, data)
+  }
+}
+package transaction.py {
+  class Transaction {
+    sender, recipient: str
+    amount, fee, nonce: int
+    public_key, signature: str
+    +payload(): bytes
+    +txid: str
+    +sign(wallet)
+    +signature_ok(): bool
+  }
+}
+package merkle.py {
+  class "дерево Меркла" as MK {
+    merkle_root(leaves)
+    merkle_proof(leaves, i)
+    verify_proof(leaf, proof, root)
+  }
+}
+package chain.py {
+  class Header {
+    index: int; timestamp: float
+    prev_hash, merkle_root: str
+    difficulty, nonce: int
+    +hash(): str
+  }
+  class Block {
+    header: Header
+    txs: Transaction[]
+    +hash
+  }
+  class State {
+    balance, nonce: dict
+    txids: set
+    +apply(tx)
+  }
+  class Blockchain {
+    blocks: Block[]
+    +add_block(b)
+    +build_block(miner, mempool)
+    +validate(): (bool, str)
+    +next_difficulty(): int
+    +total_work: int
+    +try_replace(blocks, mempool)
+    +save() / load()
+  }
+  class Mempool {
+    txs: dict
+    +add(tx, chain): (bool, str)
+    +remove_confirmed(chain)
+  }
+}
+package node.py {
+  class "REST-вузол (FastAPI)" as Node {
+    /wallets /tx/send /tx /mine
+    /chain /headers /balance /validate
+    /peers /sync /blocks /proof /network
+  }
+}
+class "cli.py" as CLI
+Block *-- Header
+Block o-- Transaction
+Blockchain *-- Block
+Blockchain ..> State
+Blockchain ..> MK
+Mempool ..> Blockchain
+Transaction ..> CF
+Wallet ..> CF
+Node --> Blockchain
+Node --> Mempool
+Node --> Wallet
+CLI ..> Node : HTTP
+@enduml
