@@ -76,7 +76,7 @@ class AlertManager {
 class Alert <<struct>> {
   deviceId, modelVersion, inputHash, noteHash: bytes32
   patient, responder: address
-  raisedAt: uint40, deadline: uint64
+  raisedAt, deadline: uint64
   score: uint16
   label, escalations: uint8
   state: State

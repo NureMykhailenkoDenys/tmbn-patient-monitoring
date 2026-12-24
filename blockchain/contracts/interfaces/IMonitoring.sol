@@ -11,6 +11,9 @@ interface IDeviceRegistry {
 
     /// @notice Черговий лікар за круговою чергою; `skip` – лікар, якого треба оминути
     function pickDutyDoctor(uint256 seed, address skip) external view returns (address);
+
+    /// @notice Чи має адреса роль лікаря
+    function isDoctor(address account) external view returns (bool);
 }
 
 interface ICareLog {
@@ -22,4 +25,7 @@ interface ICareLog {
 
     /// @notice Запис реакції лікаря на тривогу в журнал
     function logReaction(uint256 alertId, address by, uint8 action) external;
+
+    /// @notice Передає роль оракула новій адресі разом із заміною в контракті тривог
+    function replaceOracle(address oldOracle, address newOracle) external;
 }

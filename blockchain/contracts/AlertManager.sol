@@ -57,6 +57,7 @@ contract AlertManager is AccessControl, Pausable {
                       uint16 score, uint8 label, bytes32 modelVersion, bytes32 inputHash, uint64 deadline);
     event AlertAcknowledged(uint256 indexed id, address indexed by);
     event AlertEscalated(uint256 indexed id, address indexed from, address indexed to, uint64 deadline);
+    event AlertReassigned(uint256 indexed id, address indexed from, address indexed to, uint64 deadline);
     event AlertClosed(uint256 indexed id, address indexed by, State state, bytes32 noteHash);
     event OracleReplaced(address indexed oldOracle, address indexed newOracle);
     event TimeoutsChanged(uint64 ackTimeout, uint64 escalationTimeout);
@@ -76,6 +77,8 @@ contract AlertManager is AccessControl, Pausable {
     error DeadlinePassed(uint256 id, uint64 deadline);
     error DeadlineNotReached(uint256 id, uint64 deadline);
     error EscalationLimit(uint256 id);
+    error EscalationAvailable(uint256 id);
+    error NotADoctor(address account);
     error InvalidTimeout(uint64 value);
     error NotOracle(address account);
 
@@ -192,6 +195,28 @@ contract AlertManager is AccessControl, Pausable {
         emit AlertEscalated(id, from, to, deadline);
     }
 
+    /// @notice Адміністратор вручну призначає лікаря, коли всі автоматичні ескалації вичерпано
+    /// @dev Без цієї функції тривога після останнього дедлайну лишалася б відкритою назавжди.
+    ///      Адміністратор не закриває тривогу сам: рішення про неї ухвалює лише лікар.
+    /// @param id номер тривоги
+    /// @param doctor лікар, який має роль DOCTOR_ROLE у реєстрі
+    function reassign(uint256 id, address doctor) external onlyRole(DEFAULT_ADMIN_ROLE) whenNotPaused {
+        Alert storage a = _get(id);
+        if (a.state != State.Escalated) revert InvalidTransition(id, a.state, State.Escalated);
+        if (a.escalations < MAX_ESCALATIONS) revert EscalationAvailable(id);
+        if (block.timestamp <= a.deadline) revert DeadlineNotReached(id, a.deadline);
+        if (!registry.isDoctor(doctor)) revert NotADoctor(doctor);
+
+        address from = a.responder;
+        uint64 deadline = uint64(block.timestamp) + escalationTimeout;
+        a.responder = doctor;
+        a.deadline = deadline;
+
+        careLog.grantEmergencyAccess(a.patient, doctor, deadline + escalationTimeout);
+        careLog.logReaction(id, doctor, 1);
+        emit AlertReassigned(id, from, doctor, deadline);
+    }
+
     /// @notice Закриває підтверджену тривогу: аномалію підтверджено або хибна тривога
     /// @param confirmed true – аномалія справжня, false – хибна тривога (помилка моделі)
     /// @param noteHash хеш висновку лікаря
@@ -209,11 +234,13 @@ contract AlertManager is AccessControl, Pausable {
     // ---------- адміністрування ----------
 
     /// @notice Процедура заміни оракула: стара адреса втрачає роль, нова отримує
+    ///         в обох контрактах – тут (raiseAlert) і в CareLog (storeRecord)
     function replaceOracle(address oldOracle, address newOracle) external onlyRole(DEFAULT_ADMIN_ROLE) {
         if (newOracle == address(0)) revert ZeroAddress();
         if (!hasRole(ORACLE_ROLE, oldOracle)) revert NotOracle(oldOracle);
         _revokeRole(ORACLE_ROLE, oldOracle);
         _grantRole(ORACLE_ROLE, newOracle);
+        careLog.replaceOracle(oldOracle, newOracle);
         emit OracleReplaced(oldOracle, newOracle);
     }
 

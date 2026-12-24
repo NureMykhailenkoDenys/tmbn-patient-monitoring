@@ -59,6 +59,17 @@ async function main() {
       await rec("resolve", alerts.connect(duty).resolve(id, true, ethers.id("note")));
     }
   }
+  // три ескалації без відповіді, далі адміністратор призначає лікаря вручну
+  const last = ethers.sha256(ethers.toUtf8Bytes("w-last"));
+  await careLog.connect(oracle).storeRecord(last, patient.address);
+  await alerts.connect(oracle).raiseAlert(dev, 9000, 2, model, last);
+  const lastId = await alerts.alertCount();
+  for (let i = 0; i < 4; i++) {
+    await network.provider.send("evm_increaseTime", [181]);
+    await network.provider.send("evm_mine");
+    if (i < 3) await alerts.connect(other).escalate(lastId);
+  }
+  await rec("reassign", alerts.reassign(lastId, doctor.address));
   await rec("revokeConsent", careLog.connect(patient).revokeConsent(doctor.address));
   await rec("setTimeouts", alerts.setTimeouts(60, 90));
   await rec("deactivateModel", alerts.deactivateModel(model));

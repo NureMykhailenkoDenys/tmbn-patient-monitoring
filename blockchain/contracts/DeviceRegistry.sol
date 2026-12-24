@@ -129,6 +129,11 @@ contract DeviceRegistry is AccessControl, Pausable, IDeviceRegistry {
         return d;
     }
 
+    /// @inheritdoc IDeviceRegistry
+    function isDoctor(address account) external view returns (bool) {
+        return hasRole(DOCTOR_ROLE, account);
+    }
+
     /// @notice Кількість чергових лікарів
     function dutyCount() external view returns (uint256) {
         return _duty.length;

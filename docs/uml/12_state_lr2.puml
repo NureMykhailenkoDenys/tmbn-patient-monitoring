@@ -1,0 +1,18 @@
+@startuml
+!include _style.iuml
+hide empty description
+[*] --> Raised : raiseAlert()\n[оракул, модель активна,\nхеш не використано]
+Raised --> Acknowledged : acknowledge()\n[відповідальний, до дедлайну]
+Raised --> Escalated : escalate()\n[після дедлайну]
+Escalated --> Acknowledged : acknowledge()\n[черговий, до нового дедлайну]
+Escalated --> Escalated : escalate()\n[після дедлайну,\nескалацій < 3]\n\nreassign()\n[адміністратор, після дедлайну,\nескалацій = 3]
+Acknowledged --> Resolved : resolve(true)
+Acknowledged --> FalseAlarm : resolve(false)
+Resolved --> [*]
+FalseAlarm --> [*]
+note right of Acknowledged
+  Будь-який інший виклик
+  відхиляється помилкою
+  InvalidTransition
+end note
+@enduml

@@ -1,0 +1,146 @@
+{
+  "deploy:DeviceRegistry": {
+    "min": 936436,
+    "max": 936436,
+    "avg": 936436,
+    "n": 1
+  },
+  "deploy:CareLog": {
+    "min": 991632,
+    "max": 991632,
+    "avg": 991632,
+    "n": 1
+  },
+  "deploy:AlertManager": {
+    "min": 2477008,
+    "max": 2477008,
+    "avg": 2477008,
+    "n": 1
+  },
+  "grantRole": {
+    "min": 51480,
+    "max": 51480,
+    "avg": 51480,
+    "n": 1
+  },
+  "addDutyDoctor": {
+    "min": 101901,
+    "max": 119001,
+    "avg": 110451,
+    "n": 2
+  },
+  "registerDevice": {
+    "min": 51138,
+    "max": 51138,
+    "avg": 51138,
+    "n": 1
+  },
+  "assignDoctor": {
+    "min": 52976,
+    "max": 52976,
+    "avg": 52976,
+    "n": 1
+  },
+  "registerModel": {
+    "min": 116549,
+    "max": 116549,
+    "avg": 116549,
+    "n": 1
+  },
+  "grantConsent": {
+    "min": 48040,
+    "max": 48040,
+    "avg": 48040,
+    "n": 1
+  },
+  "storeRecord": {
+    "min": 51042,
+    "max": 51042,
+    "avg": 51042,
+    "n": 5
+  },
+  "raiseAlert": {
+    "min": 188057,
+    "max": 205157,
+    "avg": 191477,
+    "n": 5
+  },
+  "accessRecord": {
+    "min": 30839,
+    "max": 30839,
+    "avg": 30839,
+    "n": 5
+  },
+  "acknowledge": {
+    "min": 68302,
+    "max": 85362,
+    "avg": 78538,
+    "n": 5
+  },
+  "resolve": {
+    "min": 91312,
+    "max": 91684,
+    "avg": 91464,
+    "n": 5
+  },
+  "escalate": {
+    "min": 106769,
+    "max": 123869,
+    "avg": 115319,
+    "n": 2
+  },
+  "reassign": {
+    "min": 103921,
+    "max": 103921,
+    "avg": 103921,
+    "n": 1
+  },
+  "revokeConsent": {
+    "min": 23990,
+    "max": 23990,
+    "avg": 23990,
+    "n": 1
+  },
+  "setTimeouts": {
+    "min": 30864,
+    "max": 30864,
+    "avg": 30864,
+    "n": 1
+  },
+  "deactivateModel": {
+    "min": 30717,
+    "max": 30717,
+    "avg": 30717,
+    "n": 1
+  },
+  "removeDutyDoctor": {
+    "min": 39468,
+    "max": 39468,
+    "avg": 39468,
+    "n": 1
+  },
+  "deactivateDevice": {
+    "min": 30731,
+    "max": 30731,
+    "avg": 30731,
+    "n": 1
+  },
+  "replaceOracle": {
+    "min": 87062,
+    "max": 87062,
+    "avg": 87062,
+    "n": 1
+  },
+  "pause": {
+    "min": 29989,
+    "max": 29989,
+    "avg": 29989,
+    "n": 1
+  },
+  "unpause": {
+    "min": 29903,
+    "max": 29903,
+    "avg": 29903,
+    "n": 1
+  }
+}

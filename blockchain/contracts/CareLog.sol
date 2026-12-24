@@ -134,6 +134,13 @@ contract CareLog is AccessControl, Pausable, ICareLog {
         return _consent[patient][doctor] || _emergencyUntil[patient][doctor] >= block.timestamp;
     }
 
+    /// @inheritdoc ICareLog
+    /// @dev Викликає лише AlertManager, тому обидва контракти змінюються в одній транзакції
+    function replaceOracle(address oldOracle, address newOracle) external onlyRole(ALERT_MANAGER_ROLE) {
+        _revokeRole(ORACLE_ROLE, oldOracle);
+        _grantRole(ORACLE_ROLE, newOracle);
+    }
+
     /// @notice Аварійна зупинка: блокує згоди, нові записи і доступ до записів
     function pause() external onlyRole(DEFAULT_ADMIN_ROLE) { _pause(); }
 

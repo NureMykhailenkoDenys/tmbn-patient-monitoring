@@ -151,6 +151,56 @@ describe("AlertManager", () => {
       await expect(ctx.alerts.escalate(alertId)).to.be.revertedWithCustomError(ctx.alerts, "EscalationLimit");
     });
 
+    it("після вичерпаних ескалацій адміністратор призначає лікаря, і той закриває тривогу", async () => {
+      const ctx = await loadFixture(deployFixture);
+      const { alertId, input } = await raise(ctx);
+      await expect(ctx.alerts.reassign(alertId, ctx.doctor.address))
+        .to.be.revertedWithCustomError(ctx.alerts, "InvalidTransition").withArgs(alertId, S.Raised, S.Escalated);
+      await time.increase(ACK + 1);
+      await ctx.alerts.escalate(alertId);
+      await time.increase(ESC + 1);
+      await expect(ctx.alerts.reassign(alertId, ctx.doctor.address))
+        .to.be.revertedWithCustomError(ctx.alerts, "EscalationAvailable").withArgs(alertId);
+      await ctx.alerts.escalate(alertId);
+      await time.increase(ESC + 1);
+      await ctx.alerts.escalate(alertId);
+      await expect(ctx.alerts.reassign(alertId, ctx.doctor.address))
+        .to.be.revertedWithCustomError(ctx.alerts, "DeadlineNotReached");
+      await time.increase(ESC + 1);
+      const last = (await ctx.alerts.getAlert(alertId)).responder;
+
+      await expect(ctx.alerts.connect(ctx.stranger).reassign(alertId, ctx.doctor.address))
+        .to.be.revertedWithCustomError(ctx.alerts, "AccessControlUnauthorizedAccount");
+      await expect(ctx.alerts.reassign(alertId, ctx.stranger.address))
+        .to.be.revertedWithCustomError(ctx.alerts, "NotADoctor").withArgs(ctx.stranger.address);
+      await expect(ctx.alerts.reassign(999, ctx.doctor.address))
+        .to.be.revertedWithCustomError(ctx.alerts, "UnknownAlert");
+
+      const deadline = BigInt(await time.latest()) + 1n + BigInt(ESC);
+      await expect(ctx.alerts.reassign(alertId, ctx.doctor.address))
+        .to.emit(ctx.alerts, "AlertReassigned").withArgs(alertId, last, ctx.doctor.address, deadline);
+      await expect(ctx.alerts.connect(ctx.doctor).acknowledge(alertId)).to.emit(ctx.alerts, "AlertAcknowledged");
+      await ctx.careLog.connect(ctx.doctor).accessRecord(input);
+      await expect(ctx.alerts.connect(ctx.doctor).resolve(alertId, true, h("n"))).to.emit(ctx.alerts, "AlertClosed");
+      const actions = (await ctx.careLog.reactionsOf(alertId)).map((r) => Number(r.action));
+      expect(actions).to.deep.equal([3, 3, 3, 1, 2, 4]);
+    });
+
+    it("призначення вручну можна повторити, якщо й цей лікар не відповів", async () => {
+      const ctx = await loadFixture(deployFixture);
+      const { alertId } = await raise(ctx);
+      await time.increase(ACK + 1);
+      for (let i = 0; i < 3; i++) {
+        await ctx.alerts.escalate(alertId);
+        await time.increase(ESC + 1);
+      }
+      await ctx.alerts.reassign(alertId, ctx.doctor.address);
+      await time.increase(ESC + 1);
+      await expect(ctx.alerts.connect(ctx.doctor).acknowledge(alertId)).to.be.revertedWithCustomError(ctx.alerts, "DeadlinePassed");
+      await ctx.alerts.reassign(alertId, ctx.duty1.address);
+      await expect(ctx.alerts.connect(ctx.duty1).acknowledge(alertId)).to.emit(ctx.alerts, "AlertAcknowledged");
+    });
+
     it("закриття: підтверджена аномалія і хибна тривога", async () => {
       const ctx = await loadFixture(deployFixture);
       const a1 = (await raise(ctx, "r1")).alertId;
@@ -200,7 +250,9 @@ describe("AlertManager", () => {
       const ctx = await loadFixture(deployFixture);
       await expect(ctx.alerts.replaceOracle(ctx.oracle.address, ctx.stranger.address))
         .to.emit(ctx.alerts, "OracleReplaced").withArgs(ctx.oracle.address, ctx.stranger.address);
-      await ctx.careLog.connect(ctx.oracle).storeRecord(h("o1"), ctx.patient.address);
+      await expect(ctx.careLog.connect(ctx.oracle).storeRecord(h("o1"), ctx.patient.address))
+        .to.be.revertedWithCustomError(ctx.careLog, "AccessControlUnauthorizedAccount");
+      await ctx.careLog.connect(ctx.stranger).storeRecord(h("o1"), ctx.patient.address);
       await expect(ctx.alerts.connect(ctx.oracle).raiseAlert(ctx.device, 9000, 2, ctx.model, h("o1")))
         .to.be.revertedWithCustomError(ctx.alerts, "AccessControlUnauthorizedAccount");
       await expect(ctx.alerts.connect(ctx.stranger).raiseAlert(ctx.device, 9000, 2, ctx.model, h("o1")))
