@@ -1,0 +1,36 @@
+@startuml
+!include _style.iuml
+autonumber
+participant "Симулятор" as SIM
+participant "API" as API
+database "oracle.db" as DB
+participant "Оракул" as OR
+participant "Inference" as ML
+participant "CareLog" as C
+participant "AlertManager" as AM
+actor "Лікар (UI)" as D
+SIM -> API : POST /ingest (samples, r_peaks)
+API -> API : canonical JSON, SHA-256
+API -> DB : insert or ignore jobs(hash)
+API --> SIM : 201 {hash, queued}
+loop кожні 2 с
+  OR -> DB : jobs where status = pending
+  OR -> DB : decisions[hash] існує? (ідемпотентність)
+  OR -> ML : decide(window, історія пристрою)
+  ML -> ML : SQI > 0,08 ? відхилити
+  ML --> OR : n_abnormal, score, label, SHAP, version
+  alt n_abnormal >= 2
+    OR -> C : storeRecord(hash, patient)
+    OR -> AM : alertByInput(hash) == 0 ?
+    OR -> AM : raiseAlert(device, score, label, version, hash)
+    AM --> OR : AlertRaised(id)
+  end
+  OR -> DB : decisions, oplog, status = done
+  OR -> AM : getAlerts -> прострочені -> escalate(id)
+end
+D -> AM : getAlerts / getAlert(id)
+D -> API : GET /decisions/{hash}, /records/{hash}
+D -> D : SHA-256 файлу в браузері
+D -> C : verifyRecord(hash)
+D -> AM : acknowledge(id) через MetaMask
+@enduml

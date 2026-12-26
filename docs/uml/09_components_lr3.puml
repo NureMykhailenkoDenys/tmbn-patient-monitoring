@@ -1,0 +1,36 @@
+@startuml
+!include _style.iuml
+package "Браузер" {
+  [Вебінтерфейс React\n(ролі: лікар, черговий,\nпацієнт, адміністратор)] as UI
+  [MetaMask / EIP-1193] as MM
+}
+package "Сервер (Python 3.12)" {
+  [Симулятор шлюзу\noracle/simulator.py] as SIM
+  [API FastAPI :8000\napi/app.py] as API
+  database "storage/*.json\n+ storage.db" as ST
+  database "oracle.db\n(jobs, decisions, oplog,\ndevices, status)" as DB
+  [Сервіс-оракул\noracle/service.py] as OR
+  [Inference\nml/inference.py\n(SQI, ознаки, XGBoost, SHAP)] as ML
+  [models/xgb_v1.json\nmodels/results.json] as MF
+}
+package "Ethereum (Hardhat :8545 / Sepolia)" {
+  [DeviceRegistry] as R
+  [CareLog] as C
+  [AlertManager] as AM
+}
+SIM --> API : POST /ingest
+API --> ST : put(SHA-256)
+API --> DB : enqueue(hash)
+OR --> DB : jobs, decisions, oplog
+OR --> ST : get(hash)
+OR --> ML : decide(window, history)
+ML --> MF
+OR --> C : storeRecord
+OR --> AM : raiseAlert / escalate
+UI --> API : /decisions, /records, /oracle/status
+UI --> MM
+MM --> AM : acknowledge, resolve
+MM --> C : accessRecord, grant/revokeConsent
+UI ..> AM : getAlerts, події (аудит)
+UI ..> C : verifyRecord, reactionsOf
+@enduml
