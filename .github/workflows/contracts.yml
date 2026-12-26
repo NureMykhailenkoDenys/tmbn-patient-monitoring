@@ -1,0 +1,46 @@
+name: contracts
+# Тести, покриття і статичний аналіз на кожен коміт і pull request
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: blockchain
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: blockchain/package-lock.json
+      - run: npm ci
+      - run: npx hardhat test
+      - run: npx hardhat coverage
+      - name: Перевірка порогу покриття (85 %)
+        run: |
+          node -e "
+          const c = require('./coverage/coverage-summary.json').total;
+          console.log('lines', c.lines.pct, 'branches', c.branches.pct);
+          if (c.lines.pct < 85 || c.branches.pct < 85) process.exit(1);"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: blockchain/coverage
+
+  slither:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: blockchain
+      - uses: crytic/slither-action@v0.4.0
+        with:
+          target: blockchain
+          fail-on: high
