@@ -1,0 +1,62 @@
+[
+ {
+  "name": "Виклик функції оракула без ролі",
+  "target": "AlertManager.raiseAlert",
+  "result": "відбита",
+  "detail": "AccessControlUnauthorizedAccount(\"0x976EA74026E726554dB657fA54763abd0C3a0aa9\", \"0x68e79a7bf1e0bc45d0a330c573bc367f9cf464fd326078812f301165fbda4ef1\")"
+ },
+ {
+  "name": "Підроблений запис у журнал реакцій",
+  "target": "CareLog.logReaction",
+  "result": "відбита",
+  "detail": "AccessControlUnauthorizedAccount(\"0x976EA74026E726554dB657fA54763abd0C3a0aa9\", \"0xaa367556cd60681ffdc71b874d7ad74ad3c1a0733c51c9c58e62339424b3ad36\")"
+ },
+ {
+  "name": "Повторна відправка результату (replay)",
+  "target": "AlertManager.raiseAlert",
+  "result": "відбита",
+  "detail": "DuplicateDecision(\"0x60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf\", 1)"
+ },
+ {
+  "name": "Зламаний оракул: тривога на неіснуючі дані",
+  "target": "AlertManager.raiseAlert",
+  "result": "відбита",
+  "detail": "UnknownRecord(\"0xb5d54c39e66671c9731b9f471e585d8262cd4f54963f0c93082d8dcf334d4c78\")"
+ },
+ {
+  "name": "Зламаний оракул: рішення від незареєстрованої моделі",
+  "target": "AlertManager.raiseAlert",
+  "result": "відбита",
+  "detail": "UnknownModel(\"0xb2b79fd758eaef2d316e73f05db65a7476d15e9e58df47e3ecbb57e1d37c2b0f\")"
+ },
+ {
+  "name": "Доступ до даних без згоди",
+  "target": "CareLog.accessRecord",
+  "result": "відбита",
+  "detail": "NoAccess(\"0x976EA74026E726554dB657fA54763abd0C3a0aa9\", \"0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc\")"
+ },
+ {
+  "name": "Передчасна ескалація (випередження лікаря)",
+  "target": "AlertManager.escalate",
+  "result": "відбита",
+  "detail": "DeadlineNotReached(1, 1798068937)"
+ },
+ {
+  "name": "Чужий лікар закриває тривогу",
+  "target": "AlertManager.resolve",
+  "result": "відбита",
+  "detail": "NotResponder(1, \"0x90F79bf6EB2c4f870365E785982E1f101E93b906\")"
+ },
+ {
+  "name": "Підміна файлу у сховищі",
+  "target": "CareLog.verifyRecord",
+  "result": "виявлена",
+  "detail": "хеш зміненого файлу не знайдено в ланцюгу"
+ },
+ {
+  "name": "Зламаний оракул: хибні тривоги на справжні дані",
+  "target": "AlertManager.raiseAlert",
+  "result": "частково успішна",
+  "detail": "створено 5 хибних тривог до реакції адміністратора; після pause: EnforcedPause(); після заміни ключа raiseAlert: AccessControlUnauthorizedAccount(\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\", \"0x68e79a7bf1e0bc45d0a330c573bc367f9cf464fd326078812f301165fbda4ef1\"), storeRecord: AccessControlUnauthorizedAccount(\"0x70997970C51812dc3A010C7d01b50e0d17dc79C8\", \"0x68e79a7bf1e0bc45d0a330c573bc367f9cf464fd326078812f301165fbda4ef1\")"
+ }
+]

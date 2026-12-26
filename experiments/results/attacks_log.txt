@@ -1,0 +1,10 @@
+відбита          Виклик функції оракула без ролі -> AccessControlUnauthorizedAccount("0x976EA74026E726554dB657fA54763abd0C3a0aa9", "0x68e79a7bf1e0bc45d0a330c573bc367f9cf464fd326078812f301165fbda4ef1")
+відбита          Підроблений запис у журнал реакцій -> AccessControlUnauthorizedAccount("0x976EA74026E726554dB657fA54763abd0C3a0aa9", "0xaa367556cd60681ffdc71b874d7ad74ad3c1a0733c51c9c58e62339424b3ad36")
+відбита          Повторна відправка результату (replay) -> DuplicateDecision("0x60c5590f72eef292f9545afc28bf63ca91d2016a0a288f90f9a32f89d3fffcaf", 1)
+відбита          Зламаний оракул: тривога на неіснуючі дані -> UnknownRecord("0xb5d54c39e66671c9731b9f471e585d8262cd4f54963f0c93082d8dcf334d4c78")
+відбита          Зламаний оракул: рішення від незареєстрованої моделі -> UnknownModel("0xb2b79fd758eaef2d316e73f05db65a7476d15e9e58df47e3ecbb57e1d37c2b0f")
+відбита          Доступ до даних без згоди -> NoAccess("0x976EA74026E726554dB657fA54763abd0C3a0aa9", "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc")
+відбита          Передчасна ескалація (випередження лікаря) -> DeadlineNotReached(1, 1798068937)
+відбита          Чужий лікар закриває тривогу -> NotResponder(1, "0x90F79bf6EB2c4f870365E785982E1f101E93b906")
+виявлена         Підміна файлу у сховищі -> хеш зміненого файлу не знайдено в ланцюгу
+частково успішна Зламаний оракул: хибні тривоги на справжні дані -> створено 5 хибних тривог до реакції адміністратора; після pause: EnforcedPause(); після заміни ключа raiseAlert: AccessControlUnauthorizedAccount("0x70997970C51812dc3A010C7d01b50e0d17dc79C8", "0x68e79a7bf1e0bc45d0a330c573bc367f9cf464fd326078812f301165fbda4ef1"), storeRecord: AccessControlUnauthorizedAccount("0x70997970C51812dc3A010C7d01b50e0d17dc79C8", "0x68e79a7bf1e0bc45d0a330c573bc367f9cf464fd326078812f301165fbda4ef1")

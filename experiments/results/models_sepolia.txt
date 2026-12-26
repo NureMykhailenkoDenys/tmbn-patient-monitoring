@@ -1,0 +1,5 @@
+registerModel xgb_v1.json  газ  364669  12.2 с  https://sepolia.etherscan.io/tx/0xf7700fac87fdca0d7f8cbe03c3f32901378969e904f89354803bfd1e03536600
+  версія 0x386a32f8c74ec9f1fee1b61d3b6f1cc3970387d7614728e6904fe47c4bacce42
+registerModel cnn_v1.pt    газ  364645  5.1 с  https://sepolia.etherscan.io/tx/0xee842a5f73da64df73a5500c2305746cd5bc59f432b55916de6b960378d9810f
+  версія 0x26bae3108a7d233629d7f17d22dfe7defa8241bb60224ef7ed34bb8158c4b57e
+Версій у реєстрі: 3

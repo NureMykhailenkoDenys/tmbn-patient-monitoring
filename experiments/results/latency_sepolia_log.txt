@@ -1,0 +1,11 @@
+1 {'storeRecord': 2.16, 'raiseAlert': 9.09, 'acknowledge': 10.97, 'resolve': 11.91}
+2 {'storeRecord': 11.0, 'raiseAlert': 10.37, 'acknowledge': 11.37, 'resolve': 11.64}
+3 {'storeRecord': 22.9, 'raiseAlert': 10.6, 'acknowledge': 32.86, 'resolve': 11.47}
+4 {'storeRecord': 10.95, 'raiseAlert': 11.7, 'acknowledge': 9.21, 'resolve': 10.25}
+5 {'storeRecord': 12.61, 'raiseAlert': 9.76, 'acknowledge': 10.51, 'resolve': 12.03}
+6 {'storeRecord': 10.86, 'raiseAlert': 10.19, 'acknowledge': 22.82, 'resolve': 10.01}
+7 {'storeRecord': 10.6, 'raiseAlert': 11.6, 'acknowledge': 10.64, 'resolve': 11.07}
+8 {'storeRecord': 23.09, 'raiseAlert': 9.89, 'acknowledge': 10.4, 'resolve': 9.83}
+9 {'storeRecord': 11.74, 'raiseAlert': 10.73, 'acknowledge': 9.52, 'resolve': 11.5}
+10 {'storeRecord': 11.58, 'raiseAlert': 9.74, 'acknowledge': 11.62, 'resolve': 11.67}
+збережено experiments\results\latency_sepolia.json

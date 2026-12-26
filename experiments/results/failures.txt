@@ -1,0 +1,11 @@
+=== Відмова 1: сервіс-оракул недоступний
+API прийняв 3 вікна, у черзі: ['pending', 'pending', 'pending']; рішень: 0
+оракул запущено -> оброблено 3/3, тривог 3; втрачених вікон: 0
+=== Відмова 2: недоступне сховище (файл вікна тимчасово відсутній)
+оракул не знайшов файл: статус задачі 'retry', спроб 1, помилка: [Errno 2] No such file or directory: 'stor
+сховище відновлено -> статус 'done', спроб 2, рішення є, тривога #4
+=== Відмова 3: відхилена транзакція (контракт на паузі)
+raiseAlert відхилено: статус 'retry', спроб 1, помилка: ("execution reverted: Error: VM Exception while processing t
+пауза знята -> статус 'done', спроб 2, тривога #5
+GET /oracle/status: alive=True, черга={'done': 5}
+останні помилки в журналі оракула: 0xf498fca277: ("execution reverted: Error: VM Exception while processing transaction: reve | 0x4b275fab19: [Errno 2] No such file or directory: 'storage\\4

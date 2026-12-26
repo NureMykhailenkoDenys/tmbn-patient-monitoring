@@ -1,0 +1,17 @@
+{
+ "DeviceRegistry": {
+  "gas": 6431970,
+  "price_gwei": 0.999999999,
+  "tx": "0xf2a32a75af291c84a4e7b7c3266f13d2654a75a89c87faf07384158cfe6ac5e3"
+ },
+ "CareLog": {
+  "gas": 6826364,
+  "price_gwei": 3.3e-08,
+  "tx": "0x52f240fa9a050f4a42db0b467c02a442605f2160c7c6968b67169bfd2f5f7b8c"
+ },
+ "AlertManager": {
+  "gas": 17367886,
+  "price_gwei": 0.050000027,
+  "tx": "0x70c59d3000eafb992c342378fb6b638655ab37aab27664f6e4395acf865c0284"
+ }
+}
