@@ -41,5 +41,5 @@ pz2/coverage.json
 pz2/frontend/src/contracts.json
 # мала модель CNN потрібна API (/models) і експериментам
 !models/*.pt
-# чужі звіти-зразки
+# локальні матеріали
 Примеры/
