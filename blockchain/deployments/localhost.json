@@ -1,0 +1,21 @@
+{
+  "network": "localhost",
+  "chainId": 31337,
+  "DeviceRegistry": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "CareLog": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+  "AlertManager": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+  "admin": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "oracle": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "ackTimeout": 60,
+  "escalationTimeout": 120,
+  "deployedAt": "2026-12-23T23:56:18.596Z",
+  "fromBlock": 1,
+  "device": "0xc6c72e8429799c0049d810446f646067b03b82cefd5a7d2fec66eeb3bee82591",
+  "patient": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+  "doctor": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+  "duty": [
+    "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+    "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65"
+  ],
+  "model": "0x386a32f8c74ec9f1fee1b61d3b6f1cc3970387d7614728e6904fe47c4bacce42"
+}

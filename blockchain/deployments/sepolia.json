@@ -1,0 +1,21 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "DeviceRegistry": "0xE4Ab7B80589546A45204f72d10cD3d0AceB9c9Bc",
+  "CareLog": "0x45c324ed0a3b84d08f10A8ee908d70421522E25F",
+  "AlertManager": "0xc8fA29cc893318133728258A314d218F7ee7Ca4F",
+  "admin": "0x1756432994cC922d397cB6ad3956ca0544Cf9312",
+  "oracle": "0x75C9dB379a3851664278724369e38153CbC02D12",
+  "ackTimeout": 60,
+  "escalationTimeout": 120,
+  "deployedAt": "2026-12-23T23:30:12.365Z",
+  "fromBlock": 12399301,
+  "device": "0xc6c72e8429799c0049d810446f646067b03b82cefd5a7d2fec66eeb3bee82591",
+  "patient": "0x29928F7aAbe92b801edA525aA4d988bed09C1097",
+  "doctor": "0xf0C78303B97Fca73518BE946F12573a6Fd577C8E",
+  "duty": [
+    "0x59c3ab4668C052DD07395EB5C13598d8Fd8Df2Bc",
+    "0x03b3dbDeC209a933d629859eE9137C1afcF263CA"
+  ],
+  "model": "0x58c611ab47530051a8d44d20696b4fb1601ffbc2292ad2569a3e29fd21362481"
+}
